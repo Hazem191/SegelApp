@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل استخدام سِجِل</title>
+<style>
+@font-face{font-family:'NotoAr';src:url('/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf');font-weight:400;}
+@font-face{font-family:'NotoAr';src:url('/usr/share/fonts/truetype/noto/NotoSansArabic-Medium.ttf');font-weight:500;}
+@font-face{font-family:'NotoAr';src:url('/usr/share/fonts/truetype/noto/NotoSansArabic-SemiBold.ttf');font-weight:600;}
+@font-face{font-family:'NotoAr';src:url('/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf');font-weight:700;}
+@font-face{font-family:'NotoAr';src:url('/usr/share/fonts/truetype/noto/NotoSansArabic-Black.ttf');font-weight:800;}
+
+@page{ size:A4; margin:0; }
+*{box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+html,body{margin:0;padding:0;}
+body{font-family:'NotoAr', sans-serif; color:#0F131C; font-size:10.8pt; line-height:1.8; direction:rtl;}
+.page{
+  width:210mm; min-height:297mm; padding:17mm 18mm 15mm; position:relative;
+  page-break-after:always; background:#fff;
+}
+.page:last-child{page-break-after:auto;}
+
+.cover{background:#0B1B3A; color:#fff; display:flex; flex-direction:column; justify-content:space-between;}
+.cover .top{display:flex; align-items:center; justify-content:space-between;}
+.cover .wordmark{font-size:15pt; font-weight:800;}
+.cover .kicker{font-size:10pt; opacity:.6; font-weight:500;}
+.cover .mid{text-align:center;}
+.cover img{width:100mm; height:auto; border-radius:9mm; display:block; margin:0 auto 11mm; box-shadow:0 14px 40px rgba(0,0,0,.45);}
+.cover h1{font-size:29pt; font-weight:800; margin:0 0 3mm; letter-spacing:-.6px;}
+.cover .sub{font-size:13pt; color:#8FD3DF; font-weight:600; margin:0;}
+.cover .desc{font-size:10.5pt; opacity:.72; margin-top:5mm; line-height:1.8;}
+.cover .foot{font-size:9.5pt; opacity:.5; text-align:center;}
+
+h2{font-size:16pt; font-weight:800; margin:0 0 1mm; color:#122A5C; letter-spacing:-.3px;}
+h2.mt{margin-top:9mm;}
+.lead{color:#4A5468; font-size:10.4pt; margin:0 0 5mm;}
+.rule{height:3px; width:15mm; background:linear-gradient(90deg,#2AA9BE,#122A5C); border-radius:99px; margin:0 0 4mm;}
+h3{font-size:11.8pt; font-weight:700; margin:5mm 0 1.5mm; color:#122A5C;}
+p{margin:0 0 2.5mm;}
+.small{font-size:9.6pt; color:#5A6376;}
+
+ol.steps{list-style:none; margin:0 0 3mm; padding:0; counter-reset:st;}
+ol.steps li{counter-increment:st; position:relative; padding:0 11mm 0 0; margin:0 0 2.2mm; font-size:10.6pt; line-height:1.7;}
+ol.steps li:before{
+  content:counter(st); position:absolute; right:0; top:1mm;
+  width:7mm; height:7mm; border-radius:50%; background:#E8EEF9; color:#122A5C;
+  font-size:9pt; font-weight:800; text-align:center; line-height:7mm;
+}
+
+.note{background:#F3F7FB; border-right:4px solid #2AA9BE; border-radius:3mm; padding:3.4mm 4.5mm; font-size:9.9pt; color:#31404F; margin:4mm 0; line-height:1.7;}
+.warn{background:#FDF3E4; border-right-color:#E8930C; color:#5A4420;}
+.note b{color:#122A5C;}
+
+.two{display:flex; gap:5mm; margin:0 0 3mm;}
+.card{flex:1; border:1px solid #E4E7EF; border-radius:4mm; padding:4.2mm; background:#fff;}
+.card .tag{display:inline-block; font-size:8.6pt; font-weight:800; color:#fff; background:#122A5C; padding:.8mm 3mm; border-radius:99px; margin-bottom:2.4mm;}
+.card .tag.teal{background:#2AA9BE;}
+.card h4{margin:0 0 1.6mm; font-size:11pt;}
+.card ol.steps li{font-size:10pt; padding-right:10mm; margin-bottom:1.6mm;}
+.card ol.steps li:before{width:6.4mm; height:6.4mm; line-height:6.4mm; font-size:8.4pt;}
+
+.toc{margin-top:3mm;}
+.toc a{display:flex; align-items:baseline; gap:2mm; text-decoration:none; color:#0F131C; padding:1.9mm 0; border-bottom:1px dashed #E4E7EF;}
+.toc .n{width:6.6mm; height:6.6mm; border-radius:2mm; background:#122A5C; color:#fff; font-size:8.6pt; font-weight:800; text-align:center; line-height:6.6mm; flex:none;}
+.toc .t{font-weight:600; font-size:10.6pt; flex:none;}
+.toc .d{flex:1; font-size:9pt; color:#9AA3B4;}
+
+.linkbox{border:1px solid #DCE3F0; border-radius:4mm; padding:4.2mm; margin-bottom:3.4mm; background:#F7F9FD;}
+.linkbox .k{font-size:9pt; font-weight:800; color:#737D91; margin-bottom:1.2mm;}
+.linkbox .v{font-size:10.8pt; font-weight:700; color:#122A5C; direction:ltr; text-align:left; word-break:break-all;}
+
+.footer{position:absolute; bottom:9mm; left:18mm; right:18mm; display:flex; justify-content:space-between; font-size:8.6pt; color:#9AA3B4; border-top:1px solid #EEF0F5; padding-top:2.6mm;}
+.footer .brand{font-weight:700; color:#122A5C;}
+</style>
+</head>
+<body>
+
+<!-- 1. cover -->
+<div class="page cover">
+  <div class="top">
+    <div class="wordmark">سِجِل</div>
+    <div class="kicker">دفتر الحصص والحسابات</div>
+  </div>
+  <div class="mid">
+    <img src="/workspace/tutor-app/icons/logo-full.png" alt="سجل">
+    <h1>دليل الاستخدام</h1>
+    <p class="sub">كل حاجة عن الدروس في مكان واحد</p>
+    <p class="desc">الطلاب، الحصص، المدفوعات، والمتأخرين<br>يشتغل من غير إنترنت</p>
+  </div>
+  <div class="foot">نسخة ١.٠.٦</div>
+</div>
+
+<!-- 2. intro + contents -->
+<div class="page">
+  <div class="rule"></div>
+  <h2>قبل ما تبدأ</h2>
+  <p class="lead">سِجِل تطبيق واحد بيجمع كل حاجة عن الدروس: مين الطلاب، إمتى الحصص، مين دفع ومين لسه، ومين اتأخر.</p>
+  <p>كل حاجة بتتحفظ على الموبايل نفسه، والتطبيق بيفتح ويشتغل من غير إنترنت. مفيش حساب ولا تسجيل دخول، ومفيش حاجة بتطلع من الموبايل لوحدها: البيانات ملك صاحبها، وبتخرج بس عند تنزيل نسخة احتياطية أو إرسال تقرير.</p>
+
+  <h3>المحتويات</h3>
+  <div class="toc">
+    <a href="#s1"><span class="n">١</span><span class="t">التثبيت</span><span class="d">آيفون وأندرويد</span></a>
+    <a href="#s2"><span class="n">٢</span><span class="t">أول تشغيل</span><span class="d">إضافة الطلاب ومواعيدهم</span></a>
+    <a href="#s3"><span class="n">٣</span><span class="t">الاستخدام اليومي</span><span class="d">الحصص والدفعات والتقييم</span></a>
+    <a href="#s4"><span class="n">٤</span><span class="t">المتابعة الأسبوعية</span><span class="d">المتأخرين والتذكير</span></a>
+    <a href="#s5"><span class="n">٥</span><span class="t">آخر الشهر</span><span class="d">التقارير والتصدير</span></a>
+    <a href="#s6"><span class="n">٦</span><span class="t">النسخ الاحتياطي</span><span class="d">يدوي وأوتوماتيك</span></a>
+    <a href="#s7"><span class="n">٧</span><span class="t">نصائح سريعة</span><span class="d">خمس حاجات تفرق</span></a>
+    <a href="#s8"><span class="n">٨</span><span class="t">اللينكات</span><span class="d">الموقع وتحميل التطبيق</span></a>
+  </div>
+
+  <div class="note">
+    <b>حاجة مهمة:</b> نسخة الآيفون ونسخة الأندرويد كل واحدة مستقلة، والبيانات مش بتتزامن بينهم.
+    الأفضل جهاز واحد على طول، ولو الموبايل اتغيّر ينقل البيانات بالنسخة الاحتياطية.
+  </div>
+
+  <div class="footer"><span class="brand">سِجِل</span><span>قبل ما تبدأ</span></div>
+</div>
+
+<!-- 3. install + first run -->
+<div class="page" id="s1">
+  <div class="rule"></div>
+  <h2>١. التثبيت</h2>
+  <p class="lead">التطبيق بيتثبت على الشاشة الرئيسية زي أي تطبيق تاني، وبعد كده الفتح من الأيقونة مش من المتصفح.</p>
+
+  <div class="two">
+    <div class="card">
+      <span class="tag">آيفون</span>
+      <h4>من Safari</h4>
+      <ol class="steps">
+        <li>فتح اللينك في <b>Safari</b>، مش كروم.</li>
+        <li>الضغط على زر المشاركة: المربع اللي فيه سهم لفوق.</li>
+        <li>اختيار «إضافة إلى الشاشة الرئيسية».</li>
+        <li>فتح التطبيق من الأيقونة، والموافقة على الإشعارات لو طلبها.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag teal">أندرويد</span>
+      <h4>ملف APK</h4>
+      <ol class="steps">
+        <li>تنزيل ملف APK من اللينك.</li>
+        <li>فتح الملف والضغط على «تثبيت»، والسماح بالتثبيت لو الموبايل سأل.</li>
+        <li>فتح التطبيق والموافقة على الإشعارات.</li>
+        <li>لو ظهر طلب «التنبيهات الدقيقة»: الموافقة عليه، عشان التنبيه يجي في معاده.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>الإشعارات:</b> لو إذن الإشعارات اترفض بالغلط، التطبيق هيقول إن التنبيهات مقفولة، وفتحها من إعدادات الموبايل.
+    التنبيه بيجي قبل الحصة بعشر دقايق وفي معادها، والتغيير من الإعدادات.
+  </div>
+
+  <h2 class="mt" id="s2">٢. أول تشغيل</h2>
+  <p class="lead">خمس دقايق مرة واحدة، وبعد كده كل حاجة بتمشي لوحدها.</p>
+
+  <ol class="steps">
+    <li>من تاب <b>«الطلاب»</b> ← <b>«طالب جديد»</b>، وكتابة الاسم والتليفون والصف والمادة.</li>
+    <li>اختيار طريقة الحساب: <b>بالحصة</b> أو <b>بالشهر</b>، وتحديد القيمة. ولو بالشهر: تحديد يوم الاستحقاق كمان.</li>
+    <li>من صفحة الطالب: إضافة <b>المواعيد الأسبوعية</b> — اليوم والوقت والمدة. دي اللي بتظهر في «حصص النهاردة» وبتشغّل التنبيهات.</li>
+    <li>من <b>الإعدادات</b>: تحديد بعد كام يوم يتحسب الطالب متأخر، والعملة، واللغة.</li>
+  </ol>
+
+  <div class="note">
+    <b>الفرق بين الحسابين:</b> «بالحصة» يعني كل حصة حضرها بتتحسب لوحدها والغياب مش بيتحسب.
+    «بالشهر» يعني مبلغ ثابت كل شهر، وبيتحسب مستحق من يوم الاستحقاق.
+  </div>
+
+  <div class="footer"><span class="brand">سِجِل</span><span>١ و٢. التثبيت وأول تشغيل</span></div>
+</div>
+
+<!-- 4. daily + weekly -->
+<div class="page" id="s3">
+  <div class="rule"></div>
+  <h2>٣. الاستخدام اليومي</h2>
+  <p class="lead">كل الشغل اليومي في مكانين: «حصص النهاردة» في الرئيسية، وزرار + جنب اسم الطالب.</p>
+
+  <h3>حصص النهاردة</h3>
+  <p>أول ما التطبيق يفتح، الرئيسية فيها حصص اليوم بالترتيب ومعاها وقت كل حصة. وكل ما حصة تخلص: الضغط على <b>«سجّل»</b> جنبها، والحصة بتتحسب على طول. الحصة اللي حضرت بتتحسب، والغياب والملغي بيتسجلوا من غير فلوس.</p>
+
+  <h3>تسجيل الدفعة</h3>
+  <ol class="steps">
+    <li>الضغط على <b>+</b> جنب اسم الطالب.</li>
+    <li>المبلغ بيتملا لوحده بالمتبقي عليه، والتعديل لو دفع جزء.</li>
+    <li>الحفظ، والدفعة بتتسجل بتاريخ اليوم.</li>
+  </ol>
+
+  <div class="note">
+    <b>التقييم اختياري:</b> بعد تسجيل الحصة ممكن تحط نجوم وملاحظات سريعة (المستوى، الواجب، السلوك، الحضور).
+    مش لازم في كل حصة، بس التقييمات دي هي اللي بتطلع في تقرير آخر الشهر.
+  </div>
+
+  <h2 class="mt" id="s4">٤. المتابعة الأسبوعية</h2>
+  <p class="lead">مرة كل أسبوع، دقيقتين في تاب «المتابعة» بيوفروا مكالمات كتير.</p>
+
+  <ol class="steps">
+    <li>فتح <b>«المتابعة»</b>: المتأخرين مرتبين، الأكثر تأخير فوق.</li>
+    <li>الضغط على <b>«تذكير»</b> جنب أي طالب: بيجهز رسالة فيها اسمه والمبلغ وعدد الأيام، وبتفتح على واتساب جاهزة للإرسال.</li>
+    <li>مراجعة <b>«التقويم»</b> لو مطلوب الاستحقاقات والمدفوعات على الشهر كله.</li>
+  </ol>
+
+  <div class="note">
+    <b>حد المتأخرين:</b> الطالب بيظهر «متأخر» بعد عدد الأيام المحدد في الإعدادات من تاريخ الاستحقاق وهو لسه مادفعش.
+    ولو مطلوب التسامح عن التأخير: من صفحة الطالب فيه خيار إعفاء.
+  </div>
+
+  <div class="footer"><span class="brand">سِجِل</span><span>٣ و٤. اليوم والأسبوع</span></div>
+</div>
+
+<!-- 5. month end + backup -->
+<div class="page" id="s5">
+  <div class="rule"></div>
+  <h2>٥. آخر الشهر</h2>
+  <p class="lead">تاب «التقارير» هو صفحة الشهر: أرقام من فوق، وبعدها كل طالب بسطر.</p>
+
+  <ol class="steps">
+    <li>اختيار الشهر من السهمين اللي فوق.</li>
+    <li>مراجعة <b>المحصّل</b> و<b>المتوقع</b> و<b>المتبقي</b>، ومعاهم عدد الحصص وعدد الطلاب والمتأخرين.</li>
+    <li>كل طالب ليه سطر: عدد حصصه، اللي دفعه، والمستحق عليه، وحالته (دفع / مستحق / متأخر).</li>
+    <li><b>«تصدير الشهر (CSV)»</b> بينزّل ملف يفتح في Excel لو مطلوب جدول.</li>
+    <li>من صفحة الطالب: <b>تقرير الشهر كصورة</b> وإرساله لولي الأمر على واتساب.</li>
+  </ol>
+
+  <div class="note">
+    <b>الشهر الفاضي:</b> لو الشهر لسه مفيهوش حصص ولا مدفوعات، الصفحة بتقول ابدأ منين بدل ما تعرض أصفار.
+  </div>
+
+  <h2 class="mt" id="s6">٦. النسخ الاحتياطي</h2>
+  <p class="lead">البيانات على الموبايل، فالنسخة الاحتياطية مهمة قبل أي تحديث أو تغيير موبايل.</p>
+
+  <div class="two">
+    <div class="card">
+      <span class="tag">آيفون</span>
+      <h4>يدوي</h4>
+      <p class="small" style="margin:0">من «التقارير» ← «تنزيل نسخة احتياطية». الملف بيتحفظ في Files، و«استرجاع من ملف» بيرجّعه.</p>
+    </div>
+    <div class="card">
+      <span class="tag teal">أندرويد</span>
+      <h4>أوتوماتيك كل أسبوع</h4>
+      <p class="small" style="margin:0">التطبيق بيحفظ نسخة لوحده كل أسبوع في فولدر <b>Documents/Segel</b>، وبيحتفظ بآخر خمس نسخ. النسخ دي بتفضل موجودة لو التطبيق اتمسح.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><b>تنزيل نسخة احتياطية:</b> ملف واحد فيه كل البيانات، حفظه في الملفات أو iCloud أو إرساله لنفسك.</li>
+    <li><b>استرجاع من ملف:</b> لو الموبايل اتغيّر أو التطبيق اترجع، اختيار الملف وكل حاجة بترجع زي ما كانت.</li>
+    <li><b>استرجاع من نسخة على الجهاز</b> (أندرويد): بتعرض النسخ الأسبوعية بالتواريخ، واختيار اللي ترجّعها.</li>
+  </ol>
+
+  <div class="note warn">
+    <b>على الآيفون مفيش نسخة أوتوماتيك.</b> iOS مش بيسمح لتطبيق ويب يكتب ملفات على الجهاز لوحده، فالنسخة اليدوية مطلوبة كل فترة.
+  </div>
+
+  <div class="footer"><span class="brand">سِجِل</span><span>٥ و٦. الشهر والنسخ</span></div>
+</div>
+
+<!-- 6. tips + links -->
+<div class="page" id="s7">
+  <div class="rule"></div>
+  <h2>٧. نصائح سريعة</h2>
+  <p class="lead">خمس حاجات صغيرة بتفرق في الاستخدام اليومي.</p>
+
+  <ol class="steps">
+    <li>تسجيل الحصة أول ما تخلص، مش آخر اليوم.</li>
+    <li>ضبط المواعيد الأسبوعية لكل طالب، عشان التنبيهات و«حصص النهاردة» يشتغلوا.</li>
+    <li>مراجعة المتأخرين مرة كل أسبوع وإرسال تذكير من نفس الصفحة.</li>
+    <li>نسخة احتياطية قبل أي تحديث للتطبيق.</li>
+    <li>فتح التطبيق من الأيقونة على الشاشة الرئيسية، مش من المتصفح.</li>
+  </ol>
+
+  <h2 class="mt" id="s8">٨. اللينكات</h2>
+  <p class="lead">اللينك الأول للآيفون، والتاني لتحميل تطبيق الأندرويد.</p>
+
+  <div class="linkbox">
+    <div class="k">الموقع (آيفون)</div>
+    <div class="v">https://segel-seven.vercel.app</div>
+  </div>
+  <div class="linkbox">
+    <div class="k">تحميل التطبيق (أندرويد)</div>
+    <div class="v">https://segel-seven.vercel.app/segel-latest.apk</div>
+  </div>
+
+  <div class="note">
+    <b>للتذكير:</b> على الآيفون: فتح اللينك في Safari وإضافته للشاشة الرئيسية.
+    على الأندرويد: تنزيل الملف وتثبيته، وبعد كده فتح التطبيق من الأيقونة.
+  </div>
+
+  <p class="small" style="margin-top:6mm">لو حصلت مشكلة أو حاجة مش واضحة: إرسال رسالة فيها اللي حصل بالظبط وإمتى.</p>
+
+  <div class="footer"><span class="brand">سِجِل</span><span>٧ و٨. النصائح واللينكات</span></div>
+</div>
+
+</body>
+</html>
